@@ -21,26 +21,78 @@ function ajax_buscar_ciclos(vldato)
 }
 
 function ajax_eli_ciclo(vldato) {
-    $("#txt_codigo").val(vldato);
-    
+    $("#txt_codigo").val(vldato);
+    
+    var fd = new FormData();
+    fd.append('codigo', vldato);
+    $.ajax({
+        type: 'POST',
+        url: '../php/cargardatos.php',
+        data: fd,
+        cache: false,
+        contentType: false,
+        processData: false
+    })
+        .done(function (data) {
+            var datos = JSON.parse(data);
+            
+            $("#txt_nombre_eli").text(datos.v_nombre); 
+            $("#txt_observ_eli").text(datos.v_observ);
+
+            })
+        .fail(function () {
+            alert("error al procesar la informacion");
+        });
+    return false;
+}
+
+/* ASIGNATURAS*/ 
+
+function ajax_buscar_asignaturas(vldato) {
     var fd = new FormData();
-    fd.append('codigo', vldato);
+    fd.append('valor', vldato); 
+
     $.ajax({
         type: 'POST',
-        url: '../php/cargardatos.php',
+        url: '../php/buscar_asignaturas.php', 
         data: fd,
         cache: false,
         contentType: false,
         processData: false
     })
-        .done(function (data) {
-            var datos = JSON.parse(data);
-            $("#txt_nombre").val(datos.v_nombre);
-            $("#txt_observ").val(datos.v_observ);
-            })
-        .fail(function () {
-            alert("error al procesar la informacion");
-        });
+    .done(function (data) {
+        $("#tabla").html(data); 
+    })
+    .fail(function () {
+        alert("Error al procesar la información de asignaturas");
+    });
     return false;
 }
 
+function ajax_eli_asignatura(vldato) {
+    $("#txt_codigo").val(vldato);
+
+    var fd = new FormData();
+    fd.append('codigo', vldato); 
+
+    $.ajax({
+        type: 'POST',
+        url: '../php/cargardatos.php', 
+        data: fd,
+        cache: false,
+        contentType: false,
+        processData: false
+    })
+    .done(function (data) {
+    var datos = JSON.parse(data);
+    
+    $("#txt_codigo").val(vldato); 
+
+    $("#nombre_mostrar").text(datos.v_nombre);
+    $("#observ_mostrar").text(datos.v_observ);
+
+})
+.fail(function () {
+    alert("Error al procesar la información para eliminar");
+});
+}

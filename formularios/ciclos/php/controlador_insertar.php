@@ -16,12 +16,12 @@
     if($result){
         echo '<script>jQuery(function(){swal({
             title:"Guardar Ciclo", text:"Registro Guardado", type:"success", confirmButtonText:"Aceptar"
-        }, function(){location.href="../../vistas/crud.php";});});</script>';
+        }, function(){location.href="../vistas/crud.php";});});</script>';
     }
     else
     {
         echo '<script>jQuery(function(){swal({
             title:"Guardar Ciclo", text:"Error al Guardar", type:"danger", confirmButtonText:"Aceptar"
-        }, function(){location.href="../../vistas/crud.php";});});</script>';
+        }, function(){location.href="../vistas/crud.php";});});</script>';
     }
 ?>

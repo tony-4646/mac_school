@@ -62,9 +62,48 @@
         });
     }
     </script>
- 
- 
- 
+
+    <div class="modal fade" id="modalFormulario" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalFormularioLabel" aria-hidden="true">
+    </div>
+    <script>
+    function abrirModalFormulario() {
+        // Cargar el contenido vía AJAX
+        $("#contenidoModal").load("ingresar.php", function () {
+            // Mostrar el modal cuando haya terminado de cargar
+            var myModal = new bootstrap.Modal(document.getElementById('modalFormulario'));
+            myModal.show();
+        });
+    }
+
+    </script>
+    
+    <div class="modal fade" id="eliminar" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="eliminarLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form action="../php/eliminar.php" method="post"> 
+                    <div class="modal-header bg-danger text-light">
+                        <h5 class="modal-title" id="eliminarLabel">Confirmar Eliminación de Ciclo</h5>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" name="txt_codigo" id="txt_codigo">
+                        
+                        <p>¿Está seguro de que desea eliminar el siguiente Ciclo?</p>
+                        <div class="alert alert-warning">
+                            <p>Nombre: <strong id="txt_nombre_eli"></strong></p>
+                            <p>Observación: <strong id="txt_observ_eli"></strong></p>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+ 
+ 
 </html>
+
  
  
